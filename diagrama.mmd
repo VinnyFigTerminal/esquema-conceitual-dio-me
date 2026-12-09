@@ -1,0 +1,76 @@
+erDiagram
+    CLIENTE ||--o{ VEICULO : possui
+    CLIENTE ||--o{ ORDEM_SERVICO : solicita
+    VEICULO ||--o{ ORDEM_SERVICO : recebe
+    EQUIPE ||--o{ ORDEM_SERVICO : avalia_e_executa
+    EQUIPE ||--|{ MECANICO : composta_por
+    ORDEM_SERVICO ||--o| AUTORIZACAO : recebe
+    CLIENTE ||--o{ AUTORIZACAO : concede_ou_recusa
+    ORDEM_SERVICO ||--o{ ITEM_SERVICO : inclui
+    SERVICO_REFERENCIA ||--o{ ITEM_SERVICO : precifica
+    ORDEM_SERVICO ||--o{ ITEM_PECA : utiliza
+    PECA ||--o{ ITEM_PECA : compoe
+
+    CLIENTE {
+        identificador codigo
+        texto nome
+        texto telefone
+        texto endereco
+    }
+    VEICULO {
+        identificador codigo
+        texto placa
+        texto marca
+        texto modelo
+        inteiro ano
+    }
+    EQUIPE {
+        identificador codigo
+        texto nome
+    }
+    MECANICO {
+        identificador codigo
+        texto nome
+        texto endereco
+        texto especialidade
+    }
+    ORDEM_SERVICO {
+        identificador numero
+        data data_emissao
+        texto motivo "Conserto ou revisao"
+        texto diagnostico
+        texto status
+        data data_prevista_conclusao
+        data data_conclusao_real "Opcional"
+        monetario valor_total "Derivado dos itens"
+    }
+    AUTORIZACAO {
+        identificador codigo
+        data_hora registrada_em
+        texto decisao "Autorizada ou recusada"
+        texto observacao
+    }
+    SERVICO_REFERENCIA {
+        identificador codigo
+        texto descricao
+        texto unidade_cobranca
+        monetario valor_referencia
+    }
+    ITEM_SERVICO {
+        identificador numero_item "Unico dentro da OS"
+        decimal quantidade
+        monetario valor_unitario_aplicado
+        monetario subtotal "Derivado"
+    }
+    PECA {
+        identificador codigo
+        texto descricao
+        texto unidade_medida
+        monetario valor_atual
+    }
+    ITEM_PECA {
+        identificador numero_item "Unico dentro da OS"
+        decimal quantidade
+        monetario valor_unitario_aplicado
+        monetario subtotal "Derivado"
+    }
